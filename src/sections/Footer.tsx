@@ -22,7 +22,8 @@ export function Footer() {
             <span className="text-ivory">
               <Logo />
             </span>
-            <p className="mt-5 max-w-[22rem] text-sm leading-relaxed text-ivory/60">Corrugated boxes, sheets and industrial packaging, manufactured in {c.city}, {c.state}.</p>
+            {site.legalName && <p className="label mt-4 text-ivory/60">{site.legalName}</p>}
+            <p className="mt-4 max-w-[22rem] text-sm leading-relaxed text-ivory/60">Corrugated boxes, sheets and industrial packaging, manufactured in {c.city}, {c.state}.</p>
           </div>
           <nav aria-label="Footer">
             <p className="label text-ivory/60">Explore</p>
@@ -71,7 +72,7 @@ export function Footer() {
         </div>
         <div className="mt-16 flex flex-col gap-3 border-t border-ivory/10 pt-6 text-xs text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.legalName ?? site.name}. All rights reserved.
+            © {year} {(site.legalName ?? site.name).replace(/\.$/, "")}. All rights reserved.
           </p>
           <a href={`${import.meta.env.BASE_URL}privacy.html`} className="hover:text-ivory">
             Privacy Policy

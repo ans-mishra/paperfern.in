@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { LOGO, LEAF } from '../lib/brand';
 import { drawFern } from '../lib/fern';
 import { canvasFont } from '../lib/fonts';
 
@@ -130,10 +131,27 @@ export function kraftBump() {
 
 // --- Logo & symbols ---------------------------------------------------------
 
+let leafPaths: { mark: Path2D; word: Path2D } | null = null;
+
 export function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, scale: number, color: string) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
+  ctx.fillStyle = color;
+  if (LOGO === 'leaf') {
+    // Same footprint as the fern logo: starts at x=-38, vertically centred on y=0.
+    leafPaths ??= { mark: new Path2D(LEAF.mark), word: new Path2D(LEAF.word) };
+    const k = 0.64;
+    ctx.translate(-38, -44 * k);
+    ctx.scale(k, k);
+    ctx.fill(leafPaths.mark, 'evenodd');
+    const t = LEAF.wordTransform;
+    ctx.translate(t.x, t.y);
+    ctx.scale(t.k, t.k);
+    ctx.fill(leafPaths.word);
+    ctx.restore();
+    return;
+  }
   // Fern mark inside a circle
   ctx.strokeStyle = color;
   ctx.lineWidth = 3;
@@ -141,7 +159,6 @@ export function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, sc
   ctx.arc(0, 0, 38, 0, Math.PI * 2);
   ctx.stroke();
   drawFern(ctx, -4, 30, { color, length: 62, curl: 0.5, pinnae: 10, width: 18, lineWidth: 2.4 });
-  ctx.fillStyle = color;
   ctx.font = canvasFont.display(44);
   ctx.textBaseline = 'middle';
   ctx.fillText('PaperFern', 56, 2);

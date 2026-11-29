@@ -223,7 +223,8 @@ export function Contact() {
             )}
 
             <Row label="Factory" icon={Icon.pin}>
-              <p className="font-display text-[1.6rem] leading-tight text-charcoal">{place}</p>
+              {site.legalName && <p className="font-display text-[1.75rem] leading-tight text-charcoal md:text-[1.9rem]">{site.legalName}</p>}
+              <p className={site.legalName ? 'mt-1.5 text-base text-charcoal-700 md:text-[1.05rem]' : 'font-display text-[1.6rem] leading-tight text-charcoal'}>{place}</p>
               {c.hours && <p className="mt-2 text-sm text-charcoal-500">{c.hours}</p>}
             </Row>
           </dl>

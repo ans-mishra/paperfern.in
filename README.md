@@ -60,6 +60,18 @@ Two settings in `.env` choose the look. Both previous looks are kept, so reverti
 
 To restore the original look exactly, set `VITE_THEME=ivory` and `VITE_FONTS=classic`. Palettes live in `THEMES` and `FONT SETS` at the top of `src/index.css`; 3D box print follows `src/lib/fonts.ts`. Fallback images exist per theme in `public/renders/pearl/` and `public/renders/ivory/` (regenerate with `render_previews.py --theme <name>`).
 
+### Logo files
+
+Ready-to-use logo files are published with the site under `public/brand/` (served at `/brand/…`):
+
+| File | What it is |
+| --- | --- |
+| `paperfern-logo-{green,black,white}.svg` / `.png` | Full logo: large leaf-P + "aperfern" (PNG 2400 px wide, transparent) |
+| `paperfern-mark-{green,black,white}.svg` / `.png` | The leaf-P on its own (PNG 1024 × 1024, transparent) |
+| `paperfern-app-icon.svg` | App icon / favicon: white P on a green rounded square |
+
+Colours: green `#1B3A2B`, black `#111111`, white `#FFFFFF`. Use green or black on light backgrounds and white on dark ones. The source artwork is in `brand/leaf/`; the originally supplied version (letters at full size) is in `brand/leaf-original/`. The site's logo is chosen with `VITE_LOGO` (`leaf`, default, or `fern` for the previous logo), and the `Organization` JSON-LD points to `brand/paperfern-logo-green.png`.
+
 ## Configuration
 
 ### Business details — `src/config/site.ts`
@@ -83,6 +95,8 @@ Copy lives with the components (`src/config/journey.ts` for the eight process st
 | `CUSTOM_DOMAIN` | If set, `dist/CNAME` is written during build |
 | `VITE_THEME` | `pearl` (default) or `ivory` — see *Switching colours and fonts* |
 | `VITE_FONTS` | `instrument` (default) or `classic` |
+| `VITE_LOGO` | `leaf` (default) or `fern` (previous logo) |
+| `VITE_GOOGLE_SITE_VERIFICATION` / `VITE_BING_SITE_VERIFICATION` | Optional ownership codes for Google Search Console / Bing Webmaster Tools (GitHub variables `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`) |
 
 There is no contact form: visitors call, WhatsApp or email directly, so no form service or backend is needed.
 
@@ -123,7 +137,8 @@ GitHub redirects the other form (`www` ↔ apex) to the one entered in Settings.
 - **Fallbacks:** without WebGL (or after a lost context) every scene shows a pre-rendered image from `public/renders/`.
 - **Reduced motion:** `prefers-reduced-motion` disables Lenis smoothing, idle animation and reveal effects. Scroll-linked scenes still respond directly to the visitor's own scrolling.
 - Semantic landmarks, skip link, keyboard-operable product tabs (arrow keys), visible focus styles, `aria-hidden` canvases with text alternatives, 44px+ touch targets.
-- **SEO:** title/description, canonical, Open Graph image, `Organization` JSON-LD, `sitemap.xml` and `robots.txt` generated at build, a `<noscript>` summary.
+- **SEO:** keyword title and description, canonical + `hreflang`, `robots` directives, `Organization` / `WebSite` / `WebPage` JSON-LD (legal name, contacts, product catalogue), keyword-bearing `<h1>`, `sitemap.xml` (with images), `robots.txt` and `404.html` generated at build, web app manifest and icons, and a full `<noscript>` text version for crawlers that don't run JavaScript. The canonical URL is always `https` (`VITE_SITE_URL`, default `https://paperfern.in`).
+- **Link previews:** Open Graph + Twitter tags with a 1200 × 630 `og-image.jpg` (size, type and alt text declared) for WhatsApp, Facebook, LinkedIn, X, Telegram and Slack. After changing the image, refresh caches with the Facebook Sharing Debugger and LinkedIn Post Inspector.
 
 ## Regenerating preview / fallback renders
 

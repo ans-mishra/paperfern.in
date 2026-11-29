@@ -89,8 +89,9 @@ export function Hero() {
 
         <div ref={copy} className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-end px-5 pb-[max(2rem,6svh)] md:justify-center md:px-10 md:pb-0 lphone:pt-14">
           <div className="max-w-[34rem]">
-            <p className="label mb-6 text-kraft-700 short:mb-3 lphone:mb-3">Corrugated packaging · Vapi, Gujarat</p>
             <h1 id="hero-title" className="font-display text-[clamp(2.4rem,6.2vw,5.6rem)] font-[340] short:text-[2.1rem] lphone:text-[2.3rem] leading-[0.98] tracking-[-0.02em] text-charcoal">
+              {/* Eyebrow lives inside the h1 so the main heading carries the search terms. */}
+              <span className="label mb-6 block leading-normal tracking-label text-kraft-700 short:mb-3 lphone:mb-3">Corrugated box manufacturer · Vapi, Gujarat</span>
               Engineered to Protect.
               <br />
               <em className="italic text-fern-700">Crafted from Paper.</em>

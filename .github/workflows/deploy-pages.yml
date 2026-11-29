@@ -35,6 +35,10 @@ jobs:
           # Optional look switches (repository variables). Empty = defaults: pearl / instrument.
           VITE_THEME: ${{ vars.THEME }}
           VITE_FONTS: ${{ vars.FONTS }}
+          VITE_LOGO: ${{ vars.LOGO }}
+          # Optional Search Console / Bing Webmaster ownership codes.
+          VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          VITE_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

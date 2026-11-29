@@ -39,7 +39,7 @@ const env = import.meta.env;
 
 export const site: SiteConfig = {
   name: 'PaperFern',
-  legalName: null,
+  legalName: 'Paperfern Packaging Pvt. Ltd.',
   tagline: 'Engineered to Protect. Crafted from Paper.',
   description:
     'PaperFern manufactures corrugated boxes, sheets and industrial packaging in Vapi, Gujarat — built to specification, printed to brand, and made from recyclable paper.',
