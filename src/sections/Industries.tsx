@@ -17,20 +17,22 @@ interface Industry {
   name: string;
   line: string;
   needs: string[];
+  /** Where corrugated PP boxes are used in this industry (shown as a note). */
+  pp?: string;
   bg: string;
 }
 
 const INDUSTRIES: Industry[] = [
-  { id: 'pharmaceuticals', name: 'Pharmaceuticals', line: 'Clean, clearly labelled shippers for cartons, bottles and medical supplies.', needs: ['Clean surfaces', 'Clear labelling', 'Inner cartons & shippers'], bg: '#E3ECE5' },
+  { id: 'pharmaceuticals', name: 'Pharmaceuticals', line: 'Clean, clearly labelled shippers for cartons, bottles and medical supplies.', needs: ['Clean surfaces', 'Clear labelling', 'Inner cartons & shippers'], pp: 'Washable trays and bins for clean areas and in-plant handling', bg: '#E3ECE5' },
   { id: 'chemicals', name: 'Chemicals', line: 'Strong outer packaging and trays for drums, cans and containers.', needs: ['Heavy-duty board', 'Hazard-mark printing', 'Stable trays'], bg: '#ECE6D9' },
   { id: 'fmcg', name: 'FMCG', line: 'Shelf-ready trays and shippers that move fast from line to shelf.', needs: ['Shelf-ready packs', 'Brand print', 'High volumes'], bg: '#F1E5D0' },
-  { id: 'food-beverages', name: 'Food & Beverages', line: 'Partitioned cartons and crates that keep bottles and produce safe.', needs: ['Partitions', 'Ventilation', 'Stacking strength'], bg: '#EADDC6' },
-  { id: 'textiles', name: 'Textiles', line: 'Cartons for fabric rolls, garments and yarn — protected from dust and handling.', needs: ['Long formats', 'Light weight', 'Dust protection'], bg: '#F2ECE0' },
-  { id: 'electronics', name: 'Electronics', line: 'Precisely sized boxes and inserts that hold devices still in transit.', needs: ['Snug inserts', 'E-flute retail packs', 'Cushioning'], bg: '#E4EBE5' },
+  { id: 'food-beverages', name: 'Food & Beverages', line: 'Partitioned cartons and crates that keep bottles and produce safe.', needs: ['Partitions', 'Ventilation', 'Stacking strength'], pp: 'Moisture-resistant, washable crates for produce and dairy', bg: '#EADDC6' },
+  { id: 'textiles', name: 'Textiles', line: 'Cartons for fabric rolls, garments and yarn — protected from dust and handling.', needs: ['Long formats', 'Light weight', 'Dust protection'], pp: 'Reusable boxes and separators for yarn cones and bobbins', bg: '#F2ECE0' },
+  { id: 'electronics', name: 'Electronics', line: 'Precisely sized boxes and inserts that hold devices still in transit.', needs: ['Snug inserts', 'E-flute retail packs', 'Cushioning'], pp: 'Partitioned trays that keep PCBs and components apart', bg: '#E4EBE5' },
   { id: 'e-commerce', name: 'E-commerce', line: 'Mailers and shippers built for parcel networks and great unboxing.', needs: ['Mailer boxes', 'Right-sized cartons', 'Printed inside & out'], bg: '#F0E6D4' },
-  { id: 'automotive', name: 'Automotive Components', line: 'Multi-wall cartons for heavy, oily or precise parts and assemblies.', needs: ['5-ply strength', 'Part separation', 'Returnable formats'], bg: '#E5E1D7' },
-  { id: 'industrial', name: 'Industrial Manufacturing', line: 'Custom-built packaging around machinery, tooling and bulk components.', needs: ['Custom sizing', 'Reinforcement', 'Pallet bases'], bg: '#DCE5DE' },
-  { id: 'logistics', name: 'Logistics', line: 'Unitised, stackable and wrapped loads that travel well across the network.', needs: ['Uniform sizes', 'Pallet stacking', 'Wrapped loads'], bg: '#ECE5D6' },
+  { id: 'automotive', name: 'Automotive Components', line: 'Multi-wall cartons for heavy, oily or precise parts and assemblies.', needs: ['5-ply strength', 'Part separation', 'Returnable formats'], pp: 'Returnable partitioned bins for parts between plants and suppliers', bg: '#E5E1D7' },
+  { id: 'industrial', name: 'Industrial Manufacturing', line: 'Custom-built packaging around machinery, tooling and bulk components.', needs: ['Custom sizing', 'Reinforcement', 'Pallet bases'], pp: 'Reusable component bins and trays for line-side handling', bg: '#DCE5DE' },
+  { id: 'logistics', name: 'Logistics', line: 'Unitised, stackable and wrapped loads that travel well across the network.', needs: ['Uniform sizes', 'Pallet stacking', 'Wrapped loads'], pp: 'Returnable boxes and totes for closed-loop supply chains', bg: '#ECE5D6' },
 ];
 
 const GAP = 9;
@@ -295,6 +297,19 @@ export function Industries() {
                           </li>
                         ))}
                       </ul>
+                      {ind.pp && (
+                        <p className="mt-4 flex max-w-[24rem] items-start gap-2.5 border-t border-charcoal/10 pt-3 text-[0.85rem] leading-snug text-charcoal-700 short:hidden md:mt-5 lphone:hidden">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" className="mt-0.5 shrink-0 text-fern-700" aria-hidden="true">
+                            <rect x="1.5" y="1.5" width="13" height="13" />
+                            <path d="M6 1.5v13M10.5 1.5v13M1.5 6h13M1.5 10.5h13" />
+                          </svg>
+                          <span>
+                            <span className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-fern-700">Corrugated PP</span>
+                            <span className="mx-1.5 text-charcoal-500">·</span>
+                            {ind.pp}
+                          </span>
+                        </p>
+                      )}
                     </div>
                   </div>
                 </article>
