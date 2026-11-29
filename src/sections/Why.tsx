@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger } from '../lib/scroll';
-import { FluteRule } from '../components/Ferns';
+import { FluteRule } from '../components/Decor';
 import { site } from '../config/site';
 import { quality } from '../lib/quality';
 

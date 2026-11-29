@@ -50,8 +50,6 @@
   /* Instrument Serif ships one weight: never fake bold, and loosen the tight display tracking slightly. */
   [data-fonts='instrument'] .font-display { font-synthesis: none; letter-spacing: -0.005em; }
   [data-fonts='instrument'] body { font-feature-settings: normal; letter-spacing: 0; }
-  [data-fonts='instrument'] .wordmark { font-size: 1.45rem; letter-spacing: -0.01em; }
-  @media (min-width: 768px) { [data-fonts='instrument'] .wordmark { font-size: 1.6rem; } }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: #2F6649; color: rgb(var(--ivory)); }

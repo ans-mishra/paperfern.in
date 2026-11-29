@@ -14,10 +14,6 @@ export default defineConfig(({ mode }) => {
   if (!env.VITE_THEME) process.env.VITE_THEME = 'pearl';
   // Font set: 'instrument' (default) or 'classic' (Fraunces + Inter). See src/lib/fonts.ts.
   if (!env.VITE_FONTS) process.env.VITE_FONTS = 'instrument';
-  // Logo: 'leaf' (default, brand/leaf/) or 'fern' (previous). See src/lib/brand.ts.
-  if (!env.VITE_LOGO) process.env.VITE_LOGO = 'leaf';
-  // Favicon follows the logo; the previous fern icon is kept only for VITE_LOGO=fern.
-  process.env.VITE_FAVICON = (env.VITE_LOGO || process.env.VITE_LOGO) === 'fern' ? 'brand/previous/favicon-fern.svg' : 'favicon.svg';
   return {
     base: env.BASE_PATH || '/',
     plugins: [

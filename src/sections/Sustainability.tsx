@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { SceneCanvas } from '../components/SceneCanvas';
 import { useScrollProgress, damp } from '../hooks/useScrollProgress';
-import { Fern } from '../components/Ferns';
+import { Leaf } from '../components/Decor';
 import { quality } from '../lib/quality';
 import { smooth } from '../three/geometry';
 
@@ -200,9 +200,9 @@ export function Sustainability() {
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_50%,#24503A_0%,#14291F_60%,#0E1F17_100%)]" />
           <div ref={ferns} className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <Fern className="absolute -left-10 bottom-[-6vh] h-[60vh] w-[60vh] text-fern-300/25" rotate={12} />
-            <Fern className="absolute right-[-8vh] top-[-4vh] h-[48vh] w-[48vh] text-fern-300/20" rotate={200} opts={{ curl: 0.6 }} />
-            <Fern className="absolute bottom-[8vh] right-[22vw] h-[26vh] w-[26vh] text-kraft-300/15" rotate={-30} opts={{ pinnae: 12 }} />
+            <Leaf className="absolute -left-10 bottom-[-6vh] h-[60vh] w-[60vh] text-fern-300/25" rotate={12} />
+            <Leaf className="absolute right-[-8vh] top-[-4vh] h-[48vh] w-[48vh] text-fern-300/20" rotate={200} />
+            <Leaf className="absolute bottom-[8vh] right-[22vw] h-[26vh] w-[26vh] text-kraft-300/15" rotate={-30} veins={4} />
           </div>
           <div className="absolute inset-x-0 bottom-[44%] top-14 md:inset-y-0 md:bottom-0 md:left-[38%] md:top-0">
             <SceneCanvas fallback="sustainability.webp" fallbackAlt="Paper fibres forming kraft paper, corrugated board, a box and a recycling loop" camera={{ position: [0, 2.2, 6.4], fov: 38 }} alwaysRender shadows={false}>

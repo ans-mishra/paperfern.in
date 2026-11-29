@@ -7,7 +7,7 @@ import { StudioLights } from '../components/Lights';
 import { FoldableBox } from '../three/FoldableBox';
 import { site } from '../config/site';
 import { formatPhone, telHref, whatsappHref, quoteMailHref } from '../lib/contact';
-import { FluteRule } from '../components/Ferns';
+import { FluteRule } from '../components/Decor';
 import { quality } from '../lib/quality';
 import { damp } from '../hooks/useScrollProgress';
 

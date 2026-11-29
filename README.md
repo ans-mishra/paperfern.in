@@ -29,9 +29,9 @@ Requires Node 18+ (20 recommended).
 | Products | 7 interactive models (3-ply, 5-ply, E-flute, printed, die-cut, sheets, industrial) with morph transitions, drag-to-rotate and an exploded construction view |
 | Industries | Pinned horizontal scroll through 10 industries, each with its own 3D set and colour environment |
 | Why PaperFern | Typographic list with scroll-drawn flute rules |
-| Sustainability | ~1,800 instanced fibres morph: pulp → kraft sheet → corrugated board → box → recycling loop. Fern line art draws in |
+| Sustainability | ~1,800 instanced fibres morph: pulp → kraft sheet → corrugated board → box → recycling loop. Leaf line art (from the logo) draws in |
 | Contact | Phone, WhatsApp and email directory with one-tap call/chat, prefilled quote email, copy buttons, quote checklist, 3D box arrangement, optional map |
-| Footer | Dark fern green with an embossed fern pattern |
+| Footer | Dark fern green with a faint tiled leaf pattern |
 
 ### 3D assets
 
@@ -70,7 +70,7 @@ Ready-to-use logo files are published with the site under `public/brand/` (serve
 | `paperfern-mark-{green,black,white}.svg` / `.png` | The leaf-P on its own (PNG 1024 × 1024, transparent) |
 | `paperfern-app-icon.svg` | App icon / favicon: white P on a green rounded square |
 
-Colours: green `#1B3A2B`, black `#111111`, white `#FFFFFF`. Use green or black on light backgrounds and white on dark ones. The source artwork is in `brand/leaf/`; the originally supplied version (letters at full size) is in `brand/leaf-original/`. The site's logo is chosen with `VITE_LOGO` (`leaf`, default, or `fern` for the previous logo), and the `Organization` JSON-LD points to `brand/paperfern-logo-green.png`.
+Colours: green `#1B3A2B`, black `#111111`, white `#FFFFFF`. Use green or black on light backgrounds and white on dark ones. Source artwork is in `brand/leaf/`. In code the logo comes from `src/lib/brand.ts` (outlined paths), and the decorative leaves from `src/lib/leaf.ts`. The `Organization` JSON-LD points to `brand/paperfern-logo-green.png`.
 
 ## Configuration
 
@@ -95,7 +95,6 @@ Copy lives with the components (`src/config/journey.ts` for the eight process st
 | `CUSTOM_DOMAIN` | If set, `dist/CNAME` is written during build |
 | `VITE_THEME` | `pearl` (default) or `ivory` — see *Switching colours and fonts* |
 | `VITE_FONTS` | `instrument` (default) or `classic` |
-| `VITE_LOGO` | `leaf` (default) or `fern` (previous logo) |
 | `VITE_GOOGLE_SITE_VERIFICATION` / `VITE_BING_SITE_VERIFICATION` | Optional ownership codes for Google Search Console / Bing Webmaster Tools (GitHub variables `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`) |
 
 There is no contact form: visitors call, WhatsApp or email directly, so no form service or backend is needed.

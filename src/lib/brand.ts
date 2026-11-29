@@ -1,15 +1,4 @@
 /**
- * Logo choice. Set VITE_LOGO in .env (default: leaf):
- *   leaf : large leaf-P + smaller "aperfern" lettering (brand/leaf/)     — current
- *   fern : fern-in-circle mark + "PaperFern" in the display font          — previous, set VITE_LOGO=fern to revert
- * index.html stamps the choice on <html data-logo>; the favicon is public/favicon.svg
- * (previous fern icon: public/brand/previous/favicon-fern.svg, used only with VITE_LOGO=fern).
- * The supplied artwork (letters at full size) is kept in brand/leaf-original/.
- */
-export type LogoSet = 'leaf' | 'fern';
-export const LOGO: LogoSet = document.documentElement.dataset.logo === 'fern' ? 'fern' : 'leaf';
-
-/**
  * Leaf lockup. The P keeps its size (88 units tall, baseline y=88); "aperfern" is
  * scaled to 89% and sits on the same baseline, so the P stands 1.5× the lowercase height.
  */

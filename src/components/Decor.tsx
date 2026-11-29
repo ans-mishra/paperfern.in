@@ -1,13 +1,14 @@
 import { useMemo } from 'react';
-import { fernPath, type FernOptions } from '../lib/fern';
+import { leafPaths } from '../lib/leaf';
 
-/** Decorative fern frond (inline SVG). Optionally draws itself via stroke-dash on scroll (class `fern-draw`). */
-export function Fern({ className = '', opts, rotate = 0, filled = false }: { className?: string; opts?: FernOptions; rotate?: number; filled?: boolean }) {
-  const p = useMemo(() => fernPath({ length: 260, curl: 0.45, pinnae: 18, width: 70, ...opts }, 150, 290), [opts]);
+/** Decorative logo leaf (stalk, midrib, veins). Paths carry `fern-stroke` so sections can draw them in on scroll. */
+export function Leaf({ className = '', rotate = 0, veins = 5 }: { className?: string; rotate?: number; veins?: number }) {
+  const p = useMemo(() => leafPaths(300, veins), [veins]);
   return (
     <svg viewBox="0 0 300 300" className={className} aria-hidden="true" style={{ transform: `rotate(${rotate}deg)` }}>
-      <path d={p.stem} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="fern-stroke" />
-      <path d={p.leaves} fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="0.9" className="fern-stroke" />
+      <path d={p.outline} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" className="fern-stroke" />
+      <path d={p.rib} fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="fern-stroke" />
+      <path d={p.veins} fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" className="fern-stroke" />
     </svg>
   );
 }

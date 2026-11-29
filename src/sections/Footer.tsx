@@ -1,13 +1,15 @@
 import { Logo } from '../components/Logo';
 import { site, nav } from '../config/site';
 import { scrollToId } from '../lib/scroll';
-import { fernPath } from '../lib/fern';
+import { leafPaths } from '../lib/leaf';
 import { formatPhone, telHref, whatsappHref } from '../lib/contact';
 
+// Tiled logo leaves, alternating direction.
 const pattern = (() => {
-  const p = fernPath({ length: 54, curl: 0.4, pinnae: 9, width: 15 }, 40, 70);
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23DCE9DF' stroke-opacity='0.07' stroke-width='1'><path d='${p.stem}'/><path d='${p.leaves}'/></g><g transform='translate(60 60) rotate(180 20 20)' fill='none' stroke='%23DCE9DF' stroke-opacity='0.05' stroke-width='1'><path d='${p.stem}'/><path d='${p.leaves}'/></g></svg>`;
-  return `url("data:image/svg+xml;utf8,${svg.replace(/#/g, '%23').replace(/\n/g, '')}")`;
+  const l = leafPaths(56, 3);
+  const leaf = `<path d='${l.outline}'/><path d='${l.rib}'/><path d='${l.veins}'/>`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='#DCE9DF' stroke-opacity='0.08' stroke-width='1' stroke-linecap='round'><g transform='translate(2 4)'>${leaf}</g><g transform='translate(118 116) rotate(180)' stroke-opacity='0.06'>${leaf}</g></g></svg>`;
+  return `url("data:image/svg+xml;utf8,${svg.replace(/#/g, '%23')}")`;
 })();
 
 export function Footer() {

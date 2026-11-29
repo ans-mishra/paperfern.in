@@ -9,7 +9,7 @@ import { useScrollProgress, damp } from '../hooks/useScrollProgress';
 import { range, ease, lerp } from '../three/geometry';
 import { quality } from '../lib/quality';
 import { scrollToId } from '../lib/scroll';
-import { Fern } from '../components/Ferns';
+import { Leaf } from '../components/Decor';
 
 type P = { current: { target: number; value: number } };
 
@@ -82,7 +82,7 @@ export function Hero() {
     <section id="top" ref={section} className="relative h-[240vh] bg-ivory" aria-labelledby="hero-title">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_60%_45%,var(--hero-glow)_0%,rgb(var(--ivory))_45%,var(--hero-edge)_100%)]" />
-        <Fern className="pointer-events-none absolute -right-16 top-10 h-[70vh] w-[70vh] text-fern-700/[0.08]" rotate={-18} />
+        <Leaf className="pointer-events-none absolute -right-16 top-10 h-[70vh] w-[70vh] text-fern-700/[0.08]" rotate={-18} />
         <SceneCanvas fallback="hero.webp" fallbackAlt="A PaperFern-branded corrugated box on a studio backdrop" camera={{ position: [0, 1.2, 7.2], fov: 32 }} alwaysRender>
           <HeroScene progress={progress} />
         </SceneCanvas>
