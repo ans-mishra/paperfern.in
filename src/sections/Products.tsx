@@ -7,6 +7,7 @@ import { StudioLights } from '../components/Lights';
 import { FoldableBox } from '../three/FoldableBox';
 import { Board } from '../three/Board';
 import { Pallet } from '../three/Machines';
+import { PPBoxSet, PPBoard } from '../three/PP';
 import { kraftTexture, fluteEdgeTexture } from '../three/textures';
 import { PRODUCTS, type Product } from '../config/products';
 import { damp } from '../hooks/useScrollProgress';
@@ -33,6 +34,12 @@ function Sheets() {
 function Model({ product, fold }: { product: Product; fold: { current: number } }) {
   const m = product.model;
   if (m.kind === 'sheets') return <Sheets />;
+  if (m.kind === 'pp')
+    return (
+      <group position={[0, -0.55, 0]}>
+        <PPBoxSet dims={m.dims} rows={m.rows} cols={m.cols} />
+      </group>
+    );
   return (
     <group position={[0, m.pallet ? -0.25 : 0, 0]}>
       <group position={[0, m.dims.h / 2 - 0.55 + (m.pallet ? 0.33 : 0), 0]}>
@@ -102,7 +109,11 @@ function ProductScene({ active, exploded }: { active: number; exploded: boolean 
         <Model product={p} fold={fold} />
       </group>
       <group ref={sample} position={[1.85, 0.25, 0]} rotation={[0.35, -0.6, 0]}>
-        <Board key={p.id} width={2.4} depth={1.6} ply={p.construction.ply} flutes={p.construction.flutes} explode={explode} gap={0.5} />
+        {p.model.kind === 'pp' ? (
+          <PPBoard key={p.id} width={2.4} depth={1.6} explode={explode} gap={0.5} />
+        ) : (
+          <Board key={p.id} width={2.4} depth={1.6} ply={p.construction.ply} flutes={p.construction.flutes} explode={explode} gap={p.construction.ply === 7 ? 0.36 : 0.5} />
+        )}
       </group>
       <ContactShadows position={[0, -0.56, 0]} opacity={0.4} scale={12} blur={2.4} far={3} color="#3A2A1A" frames={Infinity} />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate={!rm && !exploded} autoRotateSpeed={0.6} minPolarAngle={0.5} maxPolarAngle={1.45} target={[0, 0.1, 0]} />
@@ -191,7 +202,7 @@ export function Products() {
               <div className="flex justify-between gap-4 border-b border-charcoal/10 py-3 text-sm">
                 <dt className="text-charcoal-500">Board</dt>
                 <dd className="text-right text-charcoal">
-                  {p.construction.ply}-ply · {p.construction.flutes.join(' + ')}-flute
+                  {p.construction.board ?? `${p.construction.ply}-ply · ${p.construction.flutes.join(' + ')}-flute`}
                 </dd>
               </div>
             </dl>
@@ -204,7 +215,7 @@ export function Products() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-xs text-charcoal-500">Dimensions, board grade and print are made to your specification.</p>
+            <p className="mt-8 text-xs text-charcoal-500">Dimensions, board grade, material and print are made to your specification.</p>
           </div>
         </div>
       </div>

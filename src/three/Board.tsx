@@ -16,7 +16,7 @@ export type FluteType = keyof typeof FLUTES;
 export interface BoardProps {
   width?: number;
   depth?: number;
-  ply?: 3 | 5;
+  ply?: 3 | 5 | 7;
   flutes?: FluteType[];
   /** 0 = bonded, 1 = fully exploded */
   explode?: number | MutableRefObject<number>;
@@ -51,7 +51,7 @@ export function useKraftMaterial(tone: KraftTone, side: THREE.Side = THREE.Front
  * so the internal structure reads clearly.
  */
 export function Board({ width = 3, depth = 2, ply = 3, flutes, explode = 0, gap = 0.45, outerTone = 'natural', showGlue = true, labels, labelOffset, layerOffsets, materials }: BoardProps) {
-  const ft: FluteType[] = flutes ?? (ply === 3 ? ['C'] : ['C', 'B']);
+  const ft: FluteType[] = flutes ?? (ply === 3 ? ['C'] : ply === 5 ? ['C', 'B'] : ['C', 'B', 'C']);
   const linerT = 0.012;
   const liner = useKraftMaterial(outerTone);
   const innerLiner = useKraftMaterial('light');

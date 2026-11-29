@@ -26,7 +26,7 @@ Requires Node 18+ (20 recommended).
 | Hero | Photoreal PaperFern box, idle rotation + mouse parallax; scrolling unfolds it into a flat blank (`src/sections/Hero.tsx`) |
 | About | Exploded 5-ply board — liners and true sine-wave flutes separate as you scroll, with layer labels |
 | Manufacturing journey | One pinned WebGL scene of a full production line. Scroll drives the camera path, every machine and every material change: reels unwind → corrugating rolls form flutes → adhesive + 3-ply/5-ply layering → cut-off, scoring & slotting → flexo printing → die-cut press → folding & taping → palletised dispatch. Everything is a pure function of scroll progress, so it reverses on scroll-up (`src/three/Factory.tsx`) |
-| Products | 7 interactive models (3-ply, 5-ply, E-flute, printed, die-cut, sheets, industrial) with morph transitions, drag-to-rotate and an exploded construction view |
+| Products | 10 interactive models (3-ply, 5-ply, 7-ply, narrow flute, flexo printed, offset printed, die-cut, sheets, industrial, corrugated PP) with morph transitions, drag-to-rotate and an exploded construction view (`src/config/products.ts`, PP models in `src/three/PP.tsx`) |
 | Industries | Pinned horizontal scroll through 10 industries, each with its own 3D set and colour environment |
 | Why PaperFern | Typographic list with scroll-drawn flute rules |
 | Sustainability | ~1,800 instanced fibres morph: pulp → kraft sheet → corrugated board → box → recycling loop. Leaf line art (from the logo) draws in |

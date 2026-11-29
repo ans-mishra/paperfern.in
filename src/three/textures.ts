@@ -257,7 +257,7 @@ export function canvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingC
   return key ? cached(key, make) : make();
 }
 
-export type PrintStyle = 'brand' | 'plain' | 'mono' | 'retail';
+export type PrintStyle = 'brand' | 'plain' | 'mono' | 'retail' | 'offset';
 
 /**
  * A printed box panel: kraft base + flexo print. `variant` picks the layout:
@@ -269,6 +269,10 @@ export function panelTexture(variant: 'front' | 'side' | 'top' | 'inside', tone:
     const { c, ctx } = canvas(W, H);
     paintKraft(ctx, W, H, tone, variant.length * 13);
     if (style === 'plain' || variant === 'inside') return toTexture(c);
+    if (style === 'offset') {
+      paintOffset(ctx, W, H, variant);
+      return toTexture(c);
+    }
     const ink = style === 'retail' ? '#F6F1E7' : '#1B3A2B';
     if (style === 'retail') {
       // Full-bleed green band, ivory knockout print
@@ -318,6 +322,68 @@ export function panelTexture(variant: 'front' | 'side' | 'top' | 'inside', tone:
     }
     return toTexture(c);
   });
+}
+
+/**
+ * Offset (litho) print: a smooth white sheet carrying full-colour artwork —
+ * a soft photographic gradient, colour bands and a knocked-out logo.
+ */
+function paintOffset(ctx: CanvasRenderingContext2D, W: number, H: number, variant: 'front' | 'side' | 'top') {
+  ctx.fillStyle = '#FBFAF6';
+  ctx.fillRect(0, 0, W, H);
+  if (variant === 'top') {
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#24503A');
+    g.addColorStop(1, '#3F7A5A');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    drawLogo(ctx, W * 0.3, H * 0.5, 1.4, '#FBFAF6');
+    return;
+  }
+  // "Photograph": layered gradient landscape
+  const top = variant === 'front' ? H * 0.08 : H * 0.08;
+  const ph = variant === 'front' ? H * 0.58 : H * 0.42;
+  const sky = ctx.createLinearGradient(0, top, 0, top + ph);
+  sky.addColorStop(0, '#F3C98B');
+  sky.addColorStop(0.55, '#E59A5C');
+  sky.addColorStop(1, '#B5573A');
+  ctx.fillStyle = sky;
+  ctx.fillRect(W * 0.06, top, W * 0.88, ph);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(W * 0.06, top, W * 0.88, ph);
+  ctx.clip();
+  const sun = ctx.createRadialGradient(W * 0.68, top + ph * 0.42, 10, W * 0.68, top + ph * 0.42, W * 0.22);
+  sun.addColorStop(0, 'rgba(255,244,214,0.95)');
+  sun.addColorStop(1, 'rgba(255,244,214,0)');
+  ctx.fillStyle = sun;
+  ctx.fillRect(0, top, W, ph);
+  const hills: [string, number, number][] = [['#5E8A5A', 0.62, 0.9], ['#3F7A5A', 0.74, 1.4], ['#24503A', 0.86, 2.1]];
+  for (const [col, yy, f] of hills) {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(0, top + ph);
+    for (let x = 0; x <= W; x += 16) ctx.lineTo(x, top + ph * yy + Math.sin(x / W * Math.PI * f + yy * 7) * ph * 0.07);
+    ctx.lineTo(W, top + ph);
+    ctx.fill();
+  }
+  ctx.restore();
+  // Colour bands + logo
+  const by = top + ph + H * 0.04;
+  ['#24503A', '#C79B62', '#E59A5C', '#3F7A5A'].forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(W * 0.06 + i * W * 0.22, by, W * 0.2, H * 0.025);
+  });
+  if (variant === 'front') {
+    drawLogo(ctx, W * 0.2, by + H * 0.13, 1.9, '#1B3A2B');
+    ctx.font = canvasFont.sans(500, 30);
+    ctx.fillStyle = '#3F403B';
+    ctx.fillText('ENGINEERED TO PROTECT · CRAFTED FROM PAPER', W * 0.2 - 70, by + H * 0.25);
+  } else {
+    ctx.font = '500 30px "IBM Plex Mono", monospace';
+    ctx.fillStyle = '#3F403B';
+    ['OFFSET PRINTED CARTON', 'MADE IN VAPI, GUJARAT, INDIA', 'PLEASE RECYCLE'].forEach((l, i) => ctx.fillText(l, W * 0.1, by + H * 0.12 + i * 46));
+  }
 }
 
 /** Board edge: two liners with a sine flute between, for cut edges. */

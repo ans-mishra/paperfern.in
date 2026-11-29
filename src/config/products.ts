@@ -6,11 +6,12 @@ export interface Product {
   name: string;
   short: string;
   description: string;
-  construction: { ply: 3 | 5; flutes: FluteType[]; label: string };
+  construction: { ply: 3 | 5 | 7; flutes: FluteType[]; label: string; /** Replaces the "n-ply · X-flute" line, e.g. for PP. */ board?: string };
   suited: string[];
   model:
     | { kind: 'box'; dims: { l: number; w: number; h: number }; thickness: number; tone: KraftTone; print: PrintStyle; handles?: boolean; pallet?: boolean }
-    | { kind: 'sheets' };
+    | { kind: 'sheets' }
+    | { kind: 'pp'; dims: { l: number; w: number; h: number }; rows: number; cols: number };
 }
 
 export const PRODUCTS: Product[] = [
@@ -33,22 +34,40 @@ export const PRODUCTS: Product[] = [
     model: { kind: 'box', dims: { l: 1.7, w: 1.25, h: 1.25 }, thickness: 0.055, tone: 'dark', print: 'brand' },
   },
   {
-    id: 'e-flute',
-    name: 'E-Flute Packaging',
-    short: 'E-Flute',
-    description: 'A fine, low-profile flute with a smooth printing surface — ideal for compact cartons, mailers and premium retail packs.',
-    construction: { ply: 3, flutes: ['E'], label: 'Liner · Fine flute · Liner' },
+    id: '7-ply',
+    name: '7-Ply Corrugated Boxes',
+    short: '7-Ply',
+    description: 'Three fluted mediums and four liners for the heaviest loads — maximum stacking strength and rigidity for industrial and export shipments.',
+    construction: { ply: 7, flutes: ['C', 'B', 'C'], label: 'Liner · Flute · Liner · Flute · Liner · Flute · Liner' },
+    suited: ['Very heavy and high-value goods', 'Export and long-distance freight', 'Tall pallet stacks'],
+    model: { kind: 'box', dims: { l: 1.8, w: 1.3, h: 1.3 }, thickness: 0.075, tone: 'dark', print: 'mono' },
+  },
+  {
+    id: 'narrow-flute',
+    name: 'Narrow Flute Packaging',
+    short: 'Narrow Flute',
+    description: 'Fine, low-profile flutes such as E-flute with a smooth printing surface — ideal for compact cartons, mailers and premium retail packs.',
+    construction: { ply: 3, flutes: ['E'], label: 'Liner · Narrow flute · Liner' },
     suited: ['Retail and shelf-ready packs', 'Mailers and compact cartons', 'High-quality print surfaces'],
     model: { kind: 'box', dims: { l: 1.3, w: 1.0, h: 0.45 }, thickness: 0.016, tone: 'white', print: 'brand' },
   },
   {
     id: 'printed',
-    name: 'Printed Corrugated Boxes',
-    short: 'Printed',
+    name: 'Flexo Printed Boxes',
+    short: 'Flexo Printed',
     description: 'Flexo-printed boxes carrying your logo, product information and handling marks, so the shipper becomes part of the brand.',
     construction: { ply: 3, flutes: ['B'], label: 'Printed outer liner' },
     suited: ['Brand presentation', 'Product and handling information', 'Retail-ready shipping'],
     model: { kind: 'box', dims: { l: 1.6, w: 1.1, h: 1.1 }, thickness: 0.03, tone: 'natural', print: 'retail' },
+  },
+  {
+    id: 'offset-printed',
+    name: 'Offset Printed Cartons',
+    short: 'Offset Printed',
+    description: 'Fluted cartons with offset-printed outer sheets for sharp, full-colour graphics — made as inner cartons and outer shippers.',
+    construction: { ply: 3, flutes: ['E'], label: 'Offset-printed liner · Flute · Liner' },
+    suited: ['Inner and outer cartons', 'Full-colour retail graphics', 'Product and gift packaging'],
+    model: { kind: 'box', dims: { l: 1.3, w: 0.9, h: 1.0 }, thickness: 0.02, tone: 'white', print: 'offset' },
   },
   {
     id: 'die-cut',
@@ -76,5 +95,14 @@ export const PRODUCTS: Product[] = [
     construction: { ply: 5, flutes: ['A', 'C'], label: 'Heavy-duty multi-wall board' },
     suited: ['Machinery and components', 'Bulk and unitised loads', 'Pallet-based shipping'],
     model: { kind: 'box', dims: { l: 2.0, w: 1.5, h: 1.4 }, thickness: 0.06, tone: 'dark', print: 'mono', pallet: true },
+  },
+  {
+    id: 'pp-boxes',
+    name: 'Corrugated PP Boxes',
+    short: 'PP Boxes',
+    description: 'Boxes and trays in corrugated polypropylene (twin-wall PP) — light, washable, moisture-resistant and reusable, with covers and optional partition grids. Made as inner and outer boxes.',
+    construction: { ply: 3, flutes: [], label: 'PP skin · Ribs · PP skin', board: 'Corrugated polypropylene (twin-wall)' },
+    suited: ['Reusable and returnable packaging', 'Moisture-sensitive or washable use', 'Partitioned trays for parts and components'],
+    model: { kind: 'pp', dims: { l: 1.0, w: 1.7, h: 0.5 }, rows: 8, cols: 16 },
   },
 ];
