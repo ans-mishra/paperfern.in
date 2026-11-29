@@ -1,0 +1,106 @@
+/*
+ * THEMES — light surface colours. Pick one with VITE_THEME in .env (default: pearl).
+ *   pearl : pearl-white ground with a warm paper tint for alternating sections (current)
+ *   ivory : the original warm ivory palette (#F6F1E7) — set VITE_THEME=ivory to revert
+ * Values are space-separated RGB so Tailwind opacity modifiers (bg-ivory/85) keep working.
+ */
+:root,
+[data-theme='pearl'] {
+  --ivory: 247 246 242; /* #F7F6F2 pearl white */
+  --ivory-50: 252 252 250; /* #FCFCFA */
+  --ivory-200: 242 237 228; /* #F2EDE4 warm paper tint */
+  --ivory-300: 230 224 212; /* #E6E0D4 */
+  --hero-glow: #fdfdfc;
+  --hero-edge: #ebe8e1;
+}
+[data-theme='ivory'] {
+  --ivory: 246 241 231; /* #F6F1E7 */
+  --ivory-50: 251 248 242; /* #FBF8F2 */
+  --ivory-200: 237 229 213; /* #EDE5D5 */
+  --ivory-300: 226 215 194; /* #E2D7C2 */
+  --hero-glow: #fbf8f2;
+  --hero-edge: #e9dfcc;
+}
+
+/*
+ * FONT SETS — choose with VITE_FONTS in .env (default: instrument). See src/lib/fonts.ts.
+ *   instrument : Instrument Serif + Geist (current)
+ *   classic    : Fraunces + Inter (previous) — set VITE_FONTS=classic to revert
+ */
+:root,
+[data-fonts='instrument'] {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+}
+[data-fonts='classic'] {
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: rgb(var(--ivory)); color: #1D1E1C; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body { @apply font-sans; font-feature-settings: 'cv11', 'ss03'; letter-spacing: -0.003em; }
+  .font-display { font-optical-sizing: auto; }
+  /* Instrument Serif ships one weight: never fake bold, and loosen the tight display tracking slightly. */
+  [data-fonts='instrument'] .font-display { font-synthesis: none; letter-spacing: -0.005em; }
+  [data-fonts='instrument'] body { font-feature-settings: normal; letter-spacing: 0; }
+  [data-fonts='instrument'] .wordmark { font-size: 1.45rem; letter-spacing: -0.01em; }
+  @media (min-width: 768px) { [data-fonts='instrument'] .wordmark { font-size: 1.6rem; } }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: #2F6649; color: rgb(var(--ivory)); }
+  :focus-visible { outline: 2px solid #2F6649; outline-offset: 3px; }
+  .bg-charcoal :focus-visible, .bg-fern-900 :focus-visible, .bg-fern-950 :focus-visible { outline-color: #DEBF94; }
+}
+
+@layer components {
+  .label { @apply font-mono text-[0.72rem] font-medium uppercase tracking-label; }
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center gap-2 rounded-full bg-fern-800 px-6 py-3 text-[0.95rem] font-medium text-ivory transition-[background,transform] duration-300 hover:bg-fern-700 active:scale-[0.98] disabled:opacity-60;
+  }
+  .btn-kraft {
+    @apply inline-flex min-h-[48px] items-center gap-2 rounded-full bg-kraft-300 px-6 py-3 text-[0.95rem] font-medium text-charcoal transition-[background,transform] duration-300 hover:bg-kraft-100 active:scale-[0.98];
+  }
+  .btn-ghost-dark {
+    @apply inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ivory/30 px-6 py-3 text-[0.95rem] font-medium text-ivory transition-colors duration-300 hover:border-kraft-300 hover:text-kraft-100;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-[48px] items-center gap-2 rounded-full border border-charcoal/25 px-6 py-3 text-[0.95rem] font-medium text-charcoal transition-colors duration-300 hover:border-fern-700 hover:text-fern-800;
+  }
+  .field {
+    @apply block min-h-[48px] w-full rounded-none border-0 border-b border-charcoal/25 bg-transparent px-0 py-2.5 text-charcoal placeholder:text-charcoal-500 transition-colors focus:border-fern-700 focus:outline-none focus:ring-0;
+  }
+  .field[aria-invalid='true'] { @apply border-danger; }
+  .board-label { pointer-events: none; }
+  .board-label-inner {
+    @apply whitespace-nowrap pl-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-charcoal-700 transition-opacity;
+    border-left: 1px solid rgba(29, 30, 28, 0.35);
+  }
+  @media (max-width: 359px) { .board-label-inner { font-size: 0.56rem; letter-spacing: 0.08em; } }
+  .stage-tick a { display: inline-block; }
+  .stage-tick.is-active a { color: rgb(var(--ivory)); }
+  .stage-tick { position: relative; }
+  .stage-tick::before { content: ''; position: absolute; left: -1.6rem; top: 0.45em; width: 5px; height: 5px; border-radius: 50%; background: rgba(246, 241, 231, 0.35); transition: background 0.3s, transform 0.3s; }
+  .stage-tick.is-active::before { background: #DEBF94; transform: scale(1.6); }
+  .sus-step { @apply relative py-2.5 short:py-1.5 lphone:py-1 opacity-50 transition-opacity duration-500; }
+  .sus-step-text { max-height: 0; overflow: hidden; transition: max-height 0.5s ease, margin 0.5s ease; }
+  .sus-step.is-active { opacity: 1; }
+  .sus-step.is-active .sus-step-text { max-height: 3rem; margin-top: 0.25rem; }
+  .sus-step.is-active::before { content: ''; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: #DEBF94; }
+}
+
+@keyframes scrollcue-x { 0%, 100% { transform: scaleX(0.3); transform-origin: left; opacity: 0.5; } 50% { transform: scaleX(1); transform-origin: left; opacity: 1; } }
+@keyframes scrollcue { 0%, 100% { transform: scaleY(0.3); transform-origin: top; opacity: 0.4; } 50% { transform: scaleY(1); transform-origin: top; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+#boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: rgb(var(--ivory)); transition: opacity 0.8s ease; }
+#boot.is-done { opacity: 0; pointer-events: none; }
