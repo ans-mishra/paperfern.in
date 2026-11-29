@@ -24,17 +24,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Reads the live Pages address (custom domain from Settings → Pages, or
+      # <owner>.github.io/<repo>), so the build always matches where it is served.
+      - id: pages
+        uses: actions/configure-pages@v5
       - name: Build
         env:
-          # Custom domain → served at "/". Otherwise at "/<repo>/".
-          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
-          BASE_PATH: ${{ vars.CUSTOM_DOMAIN != '' && '/' || format('/{0}/', github.event.repository.name) }}
-          VITE_SITE_URL: ${{ vars.SITE_URL != '' && vars.SITE_URL || (vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN)) || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_SITE_URL: ${{ vars.SITE_URL != '' && vars.SITE_URL || steps.pages.outputs.base_url }}
           # Optional look switches (repository variables). Empty = defaults: pearl / instrument.
           VITE_THEME: ${{ vars.THEME }}
           VITE_FONTS: ${{ vars.FONTS }}
         run: npm run build
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

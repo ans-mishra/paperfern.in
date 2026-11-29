@@ -94,20 +94,20 @@ There is no contact form: visitors call, WhatsApp or email directly, so no form 
 2. Repository → **Settings → Pages → Build and deployment → Source: GitHub Actions**. (A public repository is required on GitHub's free plan.)
 3. The **Deploy to GitHub Pages** workflow (`.github/workflows/deploy-pages.yml`) runs on every push to `main`; watch it under the **Actions** tab. The site URL appears in the run summary.
 4. Optional repository **variables** (Settings → Secrets and variables → Actions → Variables):
-   - `CUSTOM_DOMAIN` — e.g. `www.paperfern.in`. The build then serves from `/` and writes `CNAME`.
-   - `SITE_URL` — canonical URL if it differs from the custom domain.
+   - `SITE_URL` — canonical URL, only if it should differ from the Pages address.
    - `THEME` / `FONTS` — switch to `ivory` / `classic` without a code change.
 
-Without a custom domain the site is served at `https://<owner>.github.io/<repo>/`; the workflow sets `BASE_PATH` to `/<repo>/` automatically.
+The workflow reads the address from the Pages settings (`actions/configure-pages`), so the build always matches where it is served: `https://<owner>.github.io/<repo>/` by default, or the root of the custom domain once one is set. No extra variable is needed for the domain.
 
-**Custom domain (paperfern.in):** set the `CUSTOM_DOMAIN` variable to `www.paperfern.in`, then at your DNS provider add:
+**Custom domain (paperfern.in):** enter the domain under Settings → Pages → Custom domain, then **re-run the deploy workflow** (Actions → Deploy to GitHub Pages → Run workflow) so the site is rebuilt for the new address. At your DNS provider add:
 
 | Type | Name | Value |
 | --- | --- | --- |
-| `CNAME` | `www` | `<owner>.github.io` |
 | `A` | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `AAAA` | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` (optional, IPv6) |
+| `CNAME` | `www` | `<owner>.github.io` |
 
-Then enter `www.paperfern.in` under Settings → Pages → Custom domain, wait for the DNS check, and tick **Enforce HTTPS**. GitHub redirects the apex `paperfern.in` to `www`.
+GitHub redirects the other form (`www` ↔ apex) to the one entered in Settings. Once the DNS check passes and the certificate is issued, tick **Enforce HTTPS**.
 
 ### Cloudflare Pages
 
