@@ -51,7 +51,7 @@ export const site: SiteConfig = {
       { number: '9033349000', label: 'Alternate' },
     ],
     whatsapp: '9737509269', // primary line
-    emails: ['info@paperfern.in', 'info@paperfern.co.in'],
+    emails: ['info@paperfern.in'],
     address: null, // e.g. 'Plot No. __, GIDC Phase __, Vapi, Gujarat 396195'
     city: 'Vapi',
     state: 'Gujarat',
